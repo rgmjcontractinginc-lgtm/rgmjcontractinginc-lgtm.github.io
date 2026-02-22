@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RGMJ Contracting Inc. | Renovations & Contracting</title>
+  <meta name="description" content="RGMJ Contracting Inc. — Full house renovations, sheds, fences, decks, siding, roofing, and basement renovations." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#0f1620;
+      --text:#eaf0f7;
+      --muted:#b7c2cf;
+      --brand:#10a7a0;   /* teal */
+      --accent:#d6b11f;  /* gold */
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 70% -50%, rgba(16,167,160,.35), transparent 55%),
+                  radial-gradient(900px 500px at 10% -60%, rgba(214,177,31,.25), transparent 55%),
+                  var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      background: rgba(0,0,0,.35);
+      border-bottom:1px solid var(--line);
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--brand), #0fe4db);
+      box-shadow:0 8px 16px rgba(16,167,160,.25);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:8px;
+      border-radius:8px;
+      background: linear-gradient(135deg, rgba(214,177,31,.95), rgba(214,177,31,.35));
+      mix-blend-mode: screen;
+      opacity:.65;
+    }
+    .nav{
+      display:flex; align-items:center; gap:14px;
+    }
+    .nav a{
+      color:var(--muted);
+      font-weight:650;
+      padding:8px 10px;
+      border-radius:12px;
+      transition:.15s;
+    }
+    .nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .actions{
+      display:flex; align-items:center; gap:10px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      border:none; cursor:pointer;
+      padding:11px 14px;
+      border-radius:14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      transition:.15s transform, .15s opacity, .15s background;
+      white-space:nowrap;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-accent{background:var(--accent); color:#0a0d10}
+    .btn-accent:hover{opacity:.92}
+    .btn-ghost{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+    .btn-ghost:hover{background:rgba(255,255,255,.10)}
+    .iconbtn{
+      width:42px; height:42px; border-radius:14px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+    }
+    .iconbtn:hover{background:rgba(255,255,255,.09)}
+    .hamburger{display:none}
+
+    /* Mobile menu */
+    .mobile-menu{
+      display:none;
+      border-top:1px solid var(--line);
+      padding:10px 0 14px;
+    }
+    .mobile-menu a{
+      display:block;
+      padding:12px 10px;
+      border-radius:14px;
+      color:var(--muted);
+      font-weight:750;
+    }
+    .mobile-menu a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+
+    /* Hero */
+    .hero{
+      padding:34px 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(15,22,32,.72);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero-left{padding:22px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      color:var(--muted);
+      font-weight:800;
+      letter-spacing:.25em;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+    h1{
+      margin:12px 0 10px;
+      font-size:42px;
+      line-height:1.08;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      margin:0 0 16px;
+    }
+    .hero-cta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .quick{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:14px;
+      padding-top:14px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+    }
+    .pill b{color:var(--text)}
+    .hero-right{
+      min-height:320px;
+      position:relative;
+      background:
+        linear-gradient(135deg, rgba(16,167,160,.25), rgba(214,177,31,.18)),
+        radial-gradient(800px 400px at 20% 10%, rgba(255,255,255,.12), transparent 55%),
+        url("https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?auto=format&fit=crop&w=1400&q=70");
+      background-size:cover;
+      background-position:center;
+    }
+    .hero-overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(11,15,20,.85), rgba(11,15,20,.20));
+      display:flex;
+      align-items:flex-end;
+      padding:20px;
+    }
+    .hero-tagline{
+      max-width:420px;
+    }
+    .hero-tagline .big{
+      font-size:34px;
+      font-weight:900;
+      letter-spacing:.02em;
+      line-height:1.05;
+      text-transform:uppercase;
+      margin:0;
+      text-shadow:0 10px 30px rgba(0,0,0,.55);
+    }
+    .hero-tagline .big span{display:block}
+    .hero-tagline .big .gold{color:var(--accent)}
+    .hero-tagline .big .teal{color:#7ff3ed}
+    .hero-tagline p{
+      margin:10px 0 0;
+      color:rgba(234,240,247,.85);
+      font-weight:650;
+    }
+
+    /* Sections */
+    section{padding:22px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px;
+      margin-bottom:12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:-.01em;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      font-weight:650;
+      max-width:520px;
+      font-size:14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .tile{
+      padding:16px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:rgba(15,22,32,.65);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+      display:flex; gap:12px;
+      align-items:flex-start;
+    }
+    .glyph{
+      width:46px; height:46px;
+      border-radius:16px;
+      background: linear-gradient(135deg, rgba(16,167,160,.35), rgba(16,167,160,.05));
+      border:1px solid rgba(16,167,160,.25);
+      display:flex; align-items:center; justify-content:center;
+      flex:0 0 auto;
+    }
+    .tile h3{margin:0 0 4px; font-size:16px}
+    .tile p{margin:0; color:var(--muted); font-weight:650; font-size:13px}
+
+    /* Reviews slider */
+    .review{
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid rgba(16,167,160,.25);
+      background: linear-gradient(180deg, rgba(16,167,160,.18), rgba(15,22,32,.70));
+    }
+    .stars{letter-spacing:2px; color:var(--accent); font-size:16px}
+    .quote{margin:10px 0 10px; font-size:16px; color:rgba(234,240,247,.92); font-weight:700}
+    .who{margin:0; color:var(--muted); font-weight:800}
+    .dots{display:flex; gap:8px; justify-content:center; margin-top:12px}
+    .dot{width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.25); cursor:pointer}
+    .dot.active{background:rgba(255,255,255,.80)}
+
+    /* Form */
+    .form-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    label{display:block; font-weight:800; margin-bottom:6px}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical}
+    .form-actions{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;
+      align-items:center;
+    }
+    .small{color:var(--muted); font-size:13px; font-weight:650}
+
+    /* Footer */
+    footer{
+      padding:26px 0 34px;
+      border-top:1px solid var(--line);
+      margin-top:10px;
+      color:var(--muted);
+    }
+    .foot{
+      display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+      align-items:center;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .grid{grid-template-columns:repeat(2, 1fr)}
+    }
+    @media (max-width: 640px){
+      .nav{display:none}
+      .hamburger{display:inline-flex}
+      .grid{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      h1{font-size:32px}
+      .hero-right{min-height:280px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand" aria-label="RGMJ Contracting Inc">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px; line-height:1.1; font-weight:900;">RGMJ CONTRACTING INC.</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:800; letter-spacing:.2em;">RENOVATIONS • BUILD</div>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#work">Our Work</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Book a Consult</a>
+        </nav>
+
+        <div class="actions">
+          <!-- Edit these links -->
+          <a class="iconbtn" href="tel:+1XXXXXXXXXX" title="Call" aria-label="Call">
+            ☎
+          </a>
+          <a class="iconbtn" href="mailto:hello@rgmjcontracting.com" title="Email" aria-label="Email">
+            ✉
+          </a>
+          <a class="iconbtn" href="#" title="Instagram" aria-label="Instagram">
+            Ⓘ
+          </a>
+          <button class="iconbtn hamburger" id="menuBtn" aria-label="Open menu" title="Menu">≡</button>
+          <a class="btn btn-accent" href="#contact">BOOK A CONSULT CALL</a>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Book a Consult</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="card hero-left">
+          <div class="kicker">YOUR VISION • OUR PRIORITY</div>
+          <h1>Quality renovations that raise your home’s value.</h1>
+          <p class="sub">
+            RGMJ Contracting Inc. delivers clean workmanship, clear communication, and reliable timelines —
+            from full renovations to basements, decks, siding, and roofing.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="#contact">Book a consult call</a>
+            <a class="btn btn-ghost" href="#services">See our services</a>
+            <a class="btn btn-ghost" href="#work">See our work</a>
+          </div>
+
+          <div class="quick">
+            <span class="pill">✅ <b>Licensed</b> & Insured</span>
+            <span class="pill">🧰 <b>Detailed Quotes</b></span>
+            <span class="pill">📅 <b>On-time Scheduling</b></span>
+          </div>
+        </div>
+
+        <div class="card hero-right" aria-label="Kitchen renovation image">
+          <div class="hero-overlay">
+            <div class="hero-tagline">
+              <p class="big">
+                <span class="teal">YOUR VISION</span>
+                <span class="gold">OUR PRIORITY</span>
+              </p>
+              <p>Renovations • Builds • Repairs — done right.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Services</h2>
+        <p>Pick what you need — we’ll plan it, build it, and finish it with care.</p>
+      </div>
+
+      <div class="grid">
+        <div class="tile">
+          <div class="glyph">🏠</div>
+          <div>
+            <h3>Full House Renovation</h3>
+            <p>Start-to-finish renovations with clean design and strong project management.</p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <div class="glyph">🔥</div>
+          <div>
+            <h3>Heated / NH Sheds</h3>
+            <p>Functional sheds and outbuildings built for comfort and durability.</p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <div class="glyph">🧱</div>
+          <div>
+            <h3>Basement Renovations</h3>
+            <p>Make your basement usable: living space, office, gym, or entertainment.</p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <div class="glyph">🪚</div>
+          <div>
+            <h3>Fences & Decks</h3>
+            <p>Outdoor builds with solid framing, safe rails, and great finishing.</p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <div class="glyph">🧩</div>
+          <div>
+            <h3>Siding</h3>
+            <p>Upgrade curb appeal and protection with properly installed siding.</p>
+          </div>
+        </div>
+
+        <div class="tile">
+          <div class="glyph">🏗️</div>
+          <div>
+            <h3>Roofing</h3>
+            <p>Repairs and replacements to keep your home dry, safe, and insulated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Work (simple gallery placeholders) -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Our Work</h2>
+        <p>Add your project photos here (kitchens, basements, decks, sheds, roofing, etc.).</p>
+      </div>
+
+      <div class="grid">
+        <!-- Replace these with your real images -->
+        <div class="card" style="min-height:160px; background:url('https://images.unsplash.com/photo-1565182999561-18d7dc61c393?auto=format&fit=crop&w=1200&q=70') center/cover;"></div>
+        <div class="card" style="min-height:160px; background:url('https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1200&q=70') center/cover;"></div>
+        <div class="card" style="min-height:160px; background:url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=70') center/cover;"></div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="#contact">Request a quote</a>
+        <a class="btn btn-accent" href="#contact">Book a consult call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Client Reviews</h2>
+        <p>Swap these with your real reviews whenever you want.</p>
+      </div>
+
+      <div class="review card" id="reviewCard">
+        <div class="stars">★★★★★</div>
+        <p class="quote" id="reviewText">
+          “Their communication and quality of workmanship were excellent. Highly recommend.”
+        </p>
+        <p class="who" id="reviewWho">— Client</p>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Consult -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Book a Consult Call</h2>
+        <p>Fill this out — after you submit, you can redirect to your calendar booking link.</p>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <form id="consultForm">
+          <div class="form-grid">
+            <div>
+              <label for="name">Name *</label>
+              <input id="name" name="name" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required placeholder="you@email.com" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="(xxx) xxx-xxxx" />
+            </div>
+            <div>
+              <label for="service">Service</label>
+              <select id="service" name="service">
+                <option>Full House Renovation</option>
+                <option>Heated / NH Sheds</option>
+                <option>Fences / Decks</option>
+                <option>Siding</option>
+                <option>Roofing</option>
+                <option>Basement Renovations</option>
+              </select>
+            </div>
+            <div>
+              <label for="address">Address *</label>
+              <input id="address" name="address" required placeholder="Project address" />
+            </div>
+            <div>
+              <label for="budget">Approx. Budget (optional)</label>
+              <input id="budget" name="budget" placeholder="$" />
+            </div>
+            <div style="grid-column:1/-1">
+              <label for="details">Description *</label>
+              <textarea id="details" name="details" required placeholder="Tell us a bit about your project..."></textarea>
+              <p class="small">Tip: include timeline, measurements (if you have), and any inspiration photos.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-accent" type="submit">SUBMIT</button>
+            <a class="btn btn-ghost" href="tel:+1XXXXXXXXXX">Call now</a>
+            <span class="small">After submit: you can redirect to Calendly/Google Calendar booking.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <div style="font-weight:900; color:var(--text)">RGMJ CONTRACTING INC.</div>
+          <div style="font-weight:700;">Renovations • Builds • Repairs</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-ghost" href="mailto:hello@rgmjcontracting.com">Email</a>
+          <a class="btn btn-ghost" href="tel:+1XXXXXXXXXX">Call</a>
+          <a class="btn btn-ghost" href="#home">Back to top ↑</a>
+        </div>
+      </div>
+      <div class="small" style="margin-top:12px;">
+        © <span id="year"></span> RGMJ Contracting Inc. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.style.display === 'block';
+        mobileMenu.style.display = open ? 'none' : 'block';
+      });
+    }
+
+    // Reviews carousel (edit these)
+    const reviews = [
+      { text: "“Their communication and quality of workmanship were excellent. Highly recommend.”", who: "— Client" },
+      { text: "“Clean work, fair pricing, and they stayed on schedule. Would hire again.”", who: "— Homeowner" },
+      { text: "“Great attention to detail. Our renovation came out better than we imagined.”", who: "— Customer" },
+    ];
+
+    const reviewText = document.getElementById('reviewText');
+    const reviewWho = document.getElementById('reviewWho');
+    const dots = document.getElementById('dots');
+
+    let idx = 0;
+    function renderDots() {
+      dots.innerHTML = "";
+      reviews.forEach((_, i) => {
+        const d = document.createElement("div");
+        d.className = "dot" + (i === idx ? " active" : "");
+        d.addEventListener("click", () => { idx = i; renderReview(); });
+        dots.appendChild(d);
+      });
+    }
+    function renderReview() {
+      reviewText.textContent = reviews[idx].text;
+      reviewWho.textContent = reviews[idx].who;
+      renderDots();
+    }
+    renderReview();
+    setInterval(() => { idx = (idx + 1) % reviews.length; renderReview(); }, 5500);
+
+    // Form submit (currently opens user's email with the details).
+    // If you want a real booking redirect, set BOOKING_URL below.
+    const BOOKING_URL = ""; // example: "https://calendly.com/yourname/consult"
+    document.getElementById('consultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+
+      // Option A: send to email using mailto (simple, no backend)
+      const subject = encodeURIComponent("New Consult Request — RGMJ Contracting Inc.");
+      const body = encodeURIComponent(
+        `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || "-"}\nService: ${data.service}\nAddress: ${data.address}\nBudget: ${data.budget || "-"}\n\nDescription:\n${data.details}\n`
+      );
+
+      // Change this email to yours:
+      window.location.href = `mailto:hello@rgmjcontracting.com?subject=${subject}&body=${body}`;
+
+      // Option B: redirect to booking link (uncomment if you use a booking tool)
+      // if (BOOKING_URL) window.location.href = BOOKING_URL;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
